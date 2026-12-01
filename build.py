@@ -4,9 +4,9 @@ from pathlib import Path
 
 # ---- Business details: change these once, rebuild, done ----
 NAME = "PureSpace Clearance Co."
-PHONE = "01 000 0000"            # PLACEHOLDER - real number needed
-PHONE_LINK = "+35310000000"      # PLACEHOLDER - same number, international format
-EMAIL = "info@purespaceclearance.ie"  # PLACEHOLDER - real address needed
+PHONE = "+44 7404 902028"
+PHONE_LINK = "+447404902028"
+EMAIL = "purespaceclearance@gmail.com"
 AREA = "Dublin"
 PERMIT = ""
 FORM_KEY = "c52013e3-495a-43c2-b0da-df26ef079170"  # Web3Forms access key (public by design; it only lets people send to your inbox)                      # waste collection permit number; shown in the footer when filled in
@@ -157,11 +157,12 @@ def page(file, title, desc, body, current=""):
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="foot">
-    <div>{FOOT_LOGO}<p class="blurb">House and garden clearance in {AREA}. We lift it, load it and leave the place swept.</p></div>
+    <div><h3>{NAME}</h3><p class="blurb">House and garden clearance in {AREA}. We lift it, load it and leave the place swept.</p></div>
     <div><h3>Services</h3><ul>{svc}</ul></div>
     <div><h3>Company</h3><ul><li><a href="our-work.html">Our Work</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="areas.html">Areas We Cover</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><h3>Contact</h3><ul><li>{tel("")}</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li><li><a href="contact.html">Request a quote</a></li></ul></div>
   </div>
+  <div class="foot-brand"><a href="index.html">{FOOT_LOGO}</a></div>
   <div class="legal"><span>&copy; <span id="y">2026</span> {NAME}</span>{permit}<a href="privacy.html">Privacy</a></div>
 </div></footer>
 <div class="mbar"><a href="tel:{PHONE_LINK}">Call us</a><a href="contact.html">Free quote</a></div>
