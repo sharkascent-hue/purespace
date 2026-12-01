@@ -164,7 +164,7 @@ def page(file, title, desc, body, current=""):
     <div><h3>Contact</h3><ul><li>{tel("")}</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li><li><a href="contact.html">Request a quote</a></li></ul></div>
   </div>
   <div class="foot-brand"><a href="index.html">{FOOT_LOGO}</a></div>
-  <div class="legal"><span>&copy; <span id="y">2026</span> {NAME}</span>{permit}<a href="privacy.html">Privacy</a></div>
+  <div class="legal"><span>&copy; <span id="y">2026</span> {NAME}</span>{permit}<a href="privacy.html">Privacy</a><a class="credit" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website by <img src="https://almlabmarketing.com/almlab-credit.png" alt="AlmLab" width="306" height="116" loading="lazy"></a></div>
 </div></footer>
 <div class="mbar"><a href="tel:{PHONE_LINK}">Call us</a><a href="contact.html">Free quote</a></div>
 <script src="main.js" defer></script>

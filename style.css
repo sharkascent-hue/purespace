@@ -281,7 +281,11 @@ dl { margin: 0; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .site-footer .blurb { margin-top: 0; max-width: 22em; }
 .legal { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.875rem; }
+.legal { align-items: center; }
 .legal span:first-child { margin-right: auto; }
+.credit { display: inline-flex; align-items: center; gap: 0.5rem; }
+.credit img { height: 2.75rem; width: auto; }
+.site-footer .credit:hover { text-decoration: none; color: #fff; }
 
 /* Mobile action bar */
 .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); }
