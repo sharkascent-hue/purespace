@@ -7,8 +7,9 @@ NAME = "PureSpace Clearance Co."
 PHONE = "+44 7404 902028"
 PHONE_LINK = "+447404902028"
 EMAIL = "purespaceclearance@gmail.com"
-AREA = "Dublin"
-PERMIT = ""
+AREA = "Leicester, Derby & Nottingham"
+REGION = "the East Midlands"
+PERMIT = ""   # Environment Agency waste carrier registration number (e.g. CBDU123456); shown in the footer when filled in
 FORM_KEY = "c52013e3-495a-43c2-b0da-df26ef079170"  # Web3Forms access key (public by design; it only lets people send to your inbox)                      # waste collection permit number; shown in the footer when filled in
 HOURS = "Mon to Sat, 8am to 6pm"
 
@@ -121,9 +122,9 @@ def faq_items(pairs):
 def page(file, title, desc, body, current=""):
     nav = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     svc = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
-    permit = f"<span>Waste collection permit: {PERMIT}</span>" if PERMIT else ""
+    permit = f"<span>Waste carrier licence: {PERMIT}</span>" if PERMIT else ""
     html = f'''<!doctype html>
-<html lang="en-IE">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,7 +158,7 @@ def page(file, title, desc, body, current=""):
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="foot">
-    <div><h3>{NAME}</h3><p class="blurb">House and garden clearance in {AREA}. We lift it, load it and leave the place swept.</p></div>
+    <div><h3>{NAME}</h3><p class="blurb">House and garden clearance across Leicester, Derby and Nottingham. We lift it, load it and leave the place swept.</p></div>
     <div><h3>Services</h3><ul>{svc}</ul></div>
     <div><h3>Company</h3><ul><li><a href="our-work.html">Our Work</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="areas.html">Areas We Cover</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
     <div><h3>Contact</h3><ul><li>{tel("")}</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li><li><a href="contact.html">Request a quote</a></li></ul></div>
@@ -180,7 +181,7 @@ page("index.html", f"{NAME} | House & Garden Clearance in {AREA}",
      f"Full house and garden clearance in {AREA}. PureSpace clears homes, gardens, garages, attics and bulky furniture, and leaves the space swept. Free quotes.",
      f'''<section class="hero dark"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">House &amp; garden clearance &middot; {AREA}</p>
+    <p class="eyebrow">House &amp; garden clearance &middot; Leicester &middot; Derby &middot; Nottingham</p>
     <h1>Clutter out.<br><em>Pure space</em> back.</h1>
     <p class="lead">Full clearances for homes and gardens. We do the lifting, the loading and the sweeping up, and you get your space back the same day.</p>
     <div class="btns"><a class="btn lime" href="contact.html">Get a free quote {ARROW}</a><a class="btn ghost" href="tel:{PHONE_LINK}">Call {PHONE}</a></div>
@@ -248,7 +249,7 @@ for s in SERVICES:
     else:
         proof = ""
     page(f'{s["slug"]}.html', f'{s["name"]} in {AREA} | {NAME}', s["lead"],
-         head(s["name"], s["lead"], [("services.html", "Services")], eyebrow=f"{AREA} and surrounding areas")
+         head(s["name"], s["lead"], [("services.html", "Services")], eyebrow="Leicester, Derby, Nottingham and surrounding areas")
          + f'''<section class="section white"><div class="wrap split flip">
   <div class="photo" style="aspect-ratio:4/3"><img src="img/{s["img"]}.webp" alt="{s["alt"]}"></div>
   <div><p class="eyebrow">What is included</p><h2>{s["name"]}, done properly.</h2><p>{s["intro"]}</p><ul class="checks">{included}</ul></div>
@@ -334,23 +335,22 @@ def chips(*a):
     return '<ul class="chips">' + "".join(f"<li>{x}</li>" for x in a) + "</ul>"
 
 page("areas.html", f"Areas We Cover | {NAME}",
-     f"{NAME} covers {AREA} city and county for house and garden clearances.",
-     head("Areas we cover", f"We clear homes and gardens right across {AREA} city and county, and travel further for larger jobs.")
+     f"{NAME} covers Leicester, Derby, Nottingham and the surrounding towns of Leicestershire, Derbyshire and Nottinghamshire.",
+     head("Areas we cover", "We clear homes and gardens across Leicester, Derby and Nottingham and the towns around them, and travel further across the East Midlands for larger jobs.")
      + f'''<section class="section"><div class="wrap"><div class="areas">
-  <div><h3>North Dublin</h3>{chips("Swords", "Malahide", "Howth", "Clontarf", "Raheny", "Drumcondra", "Glasnevin", "Finglas", "Santry", "Balbriggan")}</div>
-  <div><h3>South Dublin</h3>{chips("Rathmines", "Ranelagh", "Terenure", "Dundrum", "Stillorgan", "Blackrock", "D&uacute;n Laoghaire", "Dalkey", "Rathfarnham", "Sandyford")}</div>
-  <div><h3>West Dublin</h3>{chips("Lucan", "Clondalkin", "Tallaght", "Blanchardstown", "Castleknock", "Palmerstown", "Ballyfermot", "Saggart")}</div>
-  <div><h3>City centre</h3>{chips("Dublin 1", "Dublin 2", "Dublin 4", "Dublin 6", "Dublin 7", "Dublin 8", "Apartments", "Commercial units")}</div>
+  <div><h3>Leicester &amp; Leicestershire</h3>{chips("Leicester city", "Oadby", "Wigston", "Blaby", "Braunstone", "Glenfield", "Birstall", "Syston", "Loughborough", "Hinckley", "Market Harborough", "Melton Mowbray")}</div>
+  <div><h3>Derby &amp; Derbyshire</h3>{chips("Derby city", "Mickleover", "Littleover", "Allestree", "Chaddesden", "Spondon", "Alvaston", "Belper", "Ripley", "Ilkeston", "Long Eaton", "Swadlincote")}</div>
+  <div><h3>Nottingham &amp; Nottinghamshire</h3>{chips("Nottingham city", "West Bridgford", "Beeston", "Arnold", "Carlton", "Hucknall", "Bulwell", "Clifton", "Mapperley", "Stapleford", "Bingham", "Mansfield")}</div>
 </div></div></section>
 <section class="section white"><div class="wrap split">
-  <div><p class="eyebrow">Further afield</p><h2>Just outside Dublin?</h2></div>
-  <div><p class="lead">For full house and estate clearances we regularly travel into the neighbouring parts of Kildare, Meath and Wicklow. If you do not see your area listed, get in touch with your Eircode and we will tell you straight away.</p></div>
-</div></section>''' + cta("Is your area covered?", "Send us your Eircode and what needs to go. We will confirm and quote in one reply."), "areas.html")
+  <div><p class="eyebrow">Further afield</p><h2>Not on the list?</h2></div>
+  <div><p class="lead">We cover most LE, DE and NG postcodes, and for full house and estate clearances we travel further across the East Midlands. If you do not see your area listed, send us your postcode and we will tell you straight away.</p></div>
+</div></section>''' + cta("Is your area covered?", "Send us your postcode and what needs to go. We will confirm and quote in one reply."), "areas.html")
 
 # ---------------- About ----------------
 page("about.html", f"About | {NAME}",
-     f"{NAME} is a local house and garden clearance team in {AREA}. Find out how we work.",
-     head("About PureSpace", f"We are a local clearance team working in homes and gardens across {AREA}. The name is the job: you should be left with nothing but clean, usable space.", buttons=False)
+     f"{NAME} is a local house and garden clearance team covering Leicester, Derby and Nottingham. Find out how we work.",
+     head("About PureSpace", f"We are a local clearance team working in homes and gardens across Leicester, Derby and Nottingham. The name is the job: you should be left with nothing but clean, usable space.", buttons=False)
      + f'''<section class="section"><div class="wrap split">
   <div><p class="eyebrow">Why we do it</p><h2>Clutter is heavier than it looks.</h2>
     <p>A full attic, a garden you have stopped looking at, a house that has to be emptied after a loss. These jobs sit on people's minds for months, because they are hard to face and harder to do alone.</p>
@@ -407,7 +407,7 @@ page("contact.html", f"Contact & Free Quote | {NAME}",
     <label>Your name<input type="text" name="name" autocomplete="name" required></label>
     <label>Phone<input type="tel" name="Phone" autocomplete="tel" required></label>
     <label>Email<input type="email" name="email" autocomplete="email" required></label>
-    <label>Area or Eircode<input type="text" name="Area" autocomplete="postal-code" required></label>
+    <label>Town or postcode<input type="text" name="Area" autocomplete="postal-code" required></label>
     <label class="full">What do you need cleared?<select name="Service"><option>House &amp; garden clearance</option>{opts}<option>Something else</option></select></label>
     <label class="full">Tell us about the job <small>What is there, roughly how much, and any stairs or access issues.</small><textarea name="Details" required></textarea></label>
     <div class="full btns" style="align-items:center"><button class="btn" type="submit">Send my request {ARROW}</button></div>
@@ -416,7 +416,7 @@ page("contact.html", f"Contact & Free Quote | {NAME}",
   <dl class="info-list">
     <div><dt>Call</dt><dd>{tel("")}<small>{HOURS}</small></dd></div>
     <div><dt>Email</dt><dd><a href="mailto:{EMAIL}" style="font-size:1.0625rem;word-break:break-word">{EMAIL}</a><small>Attach photos for the quickest quote.</small></dd></div>
-    <div><dt>Area</dt><dd>{AREA} city and county<small><a href="areas.html">See the areas we cover</a></small></dd></div>
+    <div><dt>Area</dt><dd>Leicester, Derby &amp; Nottingham<small><a href="areas.html">See the areas we cover</a></small></dd></div>
     <div><dt>What happens next</dt><dd><small style="margin:0">We reply with any questions and a fixed price. If you are happy, we agree a day and come and clear it.</small></dd></div>
   </dl>
 </div></section>''', "contact.html")
@@ -425,7 +425,7 @@ page("contact.html", f"Contact & Free Quote | {NAME}",
 page("privacy.html", f"Privacy | {NAME}", f"How {NAME} handles the details you send us.",
      head("Privacy", "A short, plain explanation of what we do with the details you send us.", buttons=False)
      + f'''<section class="section"><div class="wrap prose">
-  <h2 style="margin-top:0">What we collect</h2><p>When you ask for a quote we receive the details you give us: your name, phone number, email address, the area or Eircode of the job, and any description or photos you send.</p>
+  <h2 style="margin-top:0">What we collect</h2><p>When you ask for a quote we receive the details you give us: your name, phone number, email address, the town or postcode of the job, and any description or photos you send.</p>
   <h2>What we use it for</h2><p>Only to quote for, arrange and carry out your clearance, and to keep the records a business is required to keep. We do not sell your details or use them for marketing without asking you first.</p>
   <h2>How long we keep it</h2><p>If you do not go ahead, we delete your enquiry once it is no longer needed. If you become a customer, we keep job and invoice records for as long as the law requires.</p>
   <h2>This website</h2><p>This site does not set tracking or advertising cookies. Fonts are loaded from Google Fonts, which means your browser makes a request to Google when a page loads.</p>
