@@ -38,17 +38,27 @@
     box.addEventListener('click', function () { box.close(); });
   }
 
-  // Quote form: opens the visitor's email app with the details filled in.
-  // ponytail: no backend yet. Swap for a form service when the site gets its own hosting.
+  // Quote form: sent to Web3Forms, which emails it to the business inbox.
+  // Without JS the form still posts normally to the same address.
   var form = document.querySelector('form.quote');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = new FormData(form), lines = [];
-    d.forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
-    location.href = 'mailto:' + form.dataset.to +
-      '?subject=' + encodeURIComponent('Quote request: ' + (d.get('Service') || 'clearance')) +
-      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Attach photos of what needs to go if you have them.)');
-    form.querySelector('.form-note').textContent =
-      'Your email app should now be open with your details filled in. Add photos if you have them and press send.';
+    var note = form.querySelector('.form-note'), btn = form.querySelector('button[type=submit]');
+    var data = new FormData(form);
+    data.set('subject', 'Quote request: ' + (data.get('Service') || 'clearance') + ' (' + (data.get('name') || '') + ')');
+    btn.disabled = true; note.textContent = 'Sending...';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.success) throw new Error(res.message);
+        form.reset();
+        note.textContent = 'Thanks, your request has been sent. We will be in touch shortly.';
+        note.classList.add('ok');
+      })
+      .catch(function () {
+        note.textContent = 'Sorry, that did not send. Please try again or call us.';
+        note.classList.add('err');
+      })
+      .then(function () { btn.disabled = false; });
   });
 })();

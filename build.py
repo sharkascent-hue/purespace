@@ -8,7 +8,8 @@ PHONE = "01 000 0000"            # PLACEHOLDER - real number needed
 PHONE_LINK = "+35310000000"      # PLACEHOLDER - same number, international format
 EMAIL = "info@purespaceclearance.ie"  # PLACEHOLDER - real address needed
 AREA = "Dublin"
-PERMIT = ""                      # waste collection permit number; shown in the footer when filled in
+PERMIT = ""
+FORM_KEY = "c52013e3-495a-43c2-b0da-df26ef079170"  # Web3Forms access key (public by design; it only lets people send to your inbox)                      # waste collection permit number; shown in the footer when filled in
 HOURS = "Mon to Sat, 8am to 6pm"
 
 OUT = Path(__file__).parent
@@ -397,15 +398,19 @@ page("contact.html", f"Contact & Free Quote | {NAME}",
      f"Get a free, fixed quote for a house or garden clearance in {AREA}. Call {NAME} or send your details and photos.",
      head("Get a free quote", "Tell us what needs to go and where it is. Photos help us give you an accurate price first time.", buttons=False)
      + f'''<section class="section"><div class="wrap contact-grid">
-  <form class="quote" data-to="{EMAIL}">
-    <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
+  <form class="quote" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{FORM_KEY}">
+    <input type="hidden" name="subject" value="New quote request from the PureSpace website">
+    <input type="hidden" name="from_name" value="PureSpace website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input type="text" name="name" autocomplete="name" required></label>
     <label>Phone<input type="tel" name="Phone" autocomplete="tel" required></label>
-    <label>Email (optional)<input type="email" name="Email" autocomplete="email"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
     <label>Area or Eircode<input type="text" name="Area" autocomplete="postal-code" required></label>
     <label class="full">What do you need cleared?<select name="Service"><option>House &amp; garden clearance</option>{opts}<option>Something else</option></select></label>
     <label class="full">Tell us about the job <small>What is there, roughly how much, and any stairs or access issues.</small><textarea name="Details" required></textarea></label>
     <div class="full btns" style="align-items:center"><button class="btn" type="submit">Send my request {ARROW}</button></div>
-    <p class="form-note full" role="status">Sending opens your email app with your details filled in, so you can attach photos before you send.</p>
+    <p class="form-note full" role="status">We usually reply the same day. Photos help: you can send them once we reply.</p>
   </form>
   <dl class="info-list">
     <div><dt>Call</dt><dd>{tel("")}<small>{HOURS}</small></dd></div>

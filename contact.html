@@ -36,15 +36,19 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Get a free quote</nav>
   <h1>Get a free quote</h1><p class="lead">Tell us what needs to go and where it is. Photos help us give you an accurate price first time.</p>
 </div></section><section class="section"><div class="wrap contact-grid">
-  <form class="quote" data-to="info@purespaceclearance.ie">
-    <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
+  <form class="quote" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="c52013e3-495a-43c2-b0da-df26ef079170">
+    <input type="hidden" name="subject" value="New quote request from the PureSpace website">
+    <input type="hidden" name="from_name" value="PureSpace website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input type="text" name="name" autocomplete="name" required></label>
     <label>Phone<input type="tel" name="Phone" autocomplete="tel" required></label>
-    <label>Email (optional)<input type="email" name="Email" autocomplete="email"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
     <label>Area or Eircode<input type="text" name="Area" autocomplete="postal-code" required></label>
     <label class="full">What do you need cleared?<select name="Service"><option>House &amp; garden clearance</option><option>House Clearance</option><option>Garden Clearance</option><option>Garage, Shed & Attic Clearance</option><option>Furniture & Bulky Item Removal</option><option>Commercial & Builders Waste</option><option>Something else</option></select></label>
     <label class="full">Tell us about the job <small>What is there, roughly how much, and any stairs or access issues.</small><textarea name="Details" required></textarea></label>
     <div class="full btns" style="align-items:center"><button class="btn" type="submit">Send my request <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <p class="form-note full" role="status">Sending opens your email app with your details filled in, so you can attach photos before you send.</p>
+    <p class="form-note full" role="status">We usually reply the same day. Photos help: you can send them once we reply.</p>
   </form>
   <dl class="info-list">
     <div><dt>Call</dt><dd><a class="" href="tel:+35310000000">01 000 0000</a><small>Mon to Sat, 8am to 6pm</small></dd></div>

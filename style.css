@@ -319,3 +319,8 @@ dl { margin: 0; }
 @keyframes bar { to { transform: scaleX(1); } }
 @keyframes intro-out { to { transform: translateY(-100%); visibility: hidden; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { .intro-on .intro { display: none; } }
+
+.hp { position: absolute; left: -9999px; }
+.form-note.ok { color: var(--green); font-weight: 600; }
+.form-note.err { color: #b3261e; font-weight: 600; }
+button:disabled { opacity: .6; cursor: wait; }
