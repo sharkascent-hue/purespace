@@ -331,3 +331,6 @@ dl { margin: 0; }
 .form-note.ok { color: var(--green); font-weight: 600; }
 .form-note.err { color: #b3261e; font-weight: 600; }
 button:disabled { opacity: .6; cursor: wait; }
+/* AlmLab credit: its own centred row under the copyright, same size on every AlmLab site */
+.legal .credit { flex-basis: 100%; justify-content: center; margin-top: 0.5rem; }
+.credit img { height: 52px; }
